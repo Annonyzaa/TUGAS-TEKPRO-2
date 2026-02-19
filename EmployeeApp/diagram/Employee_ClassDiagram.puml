@@ -1,0 +1,68 @@
+@startuml Employee_Class_Diagram
+
+!define ARROW_TYPE ->
+skinparam classBackgroundColor #FEFECE
+skinparam classBorderColor #000000
+skinparam arrowColor #000000
+
+package "id.ac.polban.employee.model" {
+    class Employee {
+        -{static} totalEmployee: int
+        -id: int
+        -name: String
+        -department: Department
+        -type: EmploymentType
+        -salary: double
+        --
+        +Employee(int, String, Department, EmploymentType, double)
+        +{static} getTotalEmployee(): int
+        +getId(): int
+        +getName(): String
+        +getDepartment(): Department
+        +getType(): EmploymentType
+        +getSalary(): double
+        +setSalary(double): void
+        +toString(): String
+    }
+
+    class Department {
+        -name: String
+        --
+        +Department(String)
+        +getName(): String
+    }
+
+    class EmploymentType {
+        -type: String
+        --
+        +EmploymentType(String)
+        +getType(): String
+    }
+}
+
+package "id.ac.polban.employee.service" {
+    class EmployeeService {
+        -employees: Map<Integer, Employee>
+        --
+        +addEmployee(Employee): void
+        +getEmployee(int): Employee
+        +raiseSalary(int, double): void
+        +displayAllEmployees(): void
+    }
+}
+
+package "id.ac.polban.employee" {
+    class MainApp {
+        +{static} main(String[]): void
+    }
+}
+
+Employee o-- Department : aggregation
+Employee --> EmploymentType : aggregation
+EmployeeService --> Employee : uses
+MainApp --> EmployeeService : uses
+MainApp --> Employee : creates
+MainApp --> Department : creates
+MainApp --> EmploymentType : creates
+
+@enduml
